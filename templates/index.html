@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI Fraud Risk Analyzer</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    background: linear-gradient(to bottom, #afd8e9, #417b92, #0a4258);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Card */
+.card {
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(15px);
+    padding: 40px;
+    border-radius: 20px;
+    width: 90%;
+    max-width: 900px;
+    color: white;
+    box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+}
+
+/* Titles */
+.title {
+    text-align: center;
+    font-weight: 600;
+}
+
+.subtitle {
+    text-align: center;
+    margin-bottom: 25px;
+    opacity: 0.8;
+}
+
+/* Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 15px;
+}
+
+/* Inputs */
+.input-group {
+    display: flex;
+    flex-direction: column;
+}
+
+.input-group label {
+    margin-bottom: 5px;
+    font-size: 14px;
+}
+
+input, select {
+    padding: 10px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+}
+
+/* Button */
+button {
+    margin-top: 20px;
+    width: 100%;
+    padding: 12px;
+    border: none;
+    border-radius: 10px;
+    background: #00c6ff;
+    color: white;
+    font-weight: bold;
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0072ff;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+    <h1 class="title">AI Fraud Risk Analyzer</h1>
+    <p class="subtitle">Machine Learning Powered Financial Risk Classification</p>
+
+    <form action="/predict" method="post">
+
+        <div class="grid">
+
+            <div class="input-group">
+                <label>Undergraduate</label>
+                <select name="Undergrad" required>
+                    <option value="">Select</option>
+                    <option value="YES">Yes</option>
+                    <option value="NO">No</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Marital Status</label>
+                <select name="Marital.Status" required>
+                    <option value="">Select</option>
+                    <option value="Single">Single</option>
+                    <option value="Married">Married</option>
+                    <option value="Divorced">Divorced</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label>Taxable Income</label>
+                <input type="number" name="Taxable.Income" placeholder="Enter amount" required>
+            </div>
+
+            <div class="input-group">
+                <label>City Population</label>
+                <input type="number" name="City.Population" required>
+            </div>
+
+            <div class="input-group">
+                <label>Work Experience (Years)</label>
+                <input type="number" name="Work.Experience" required>
+            </div>
+
+            <div class="input-group">
+                <label>Urban Area</label>
+                <select name="Urban" required>
+                    <option value="">Select</option>
+                    <option value="YES">Yes</option>
+                    <option value="NO">No</option>
+                </select>
+            </div>
+
+        </div>
+
+        <button type="submit">Analyze Risk</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>
